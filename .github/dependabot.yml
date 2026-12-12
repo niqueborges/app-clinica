@@ -1,0 +1,36 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      nestjs:
+        patterns:
+          - "@nestjs/*"
+      testing:
+        patterns:
+          - "jest"
+          - "ts-jest"
+          - "@types/jest"
+          - "jest-mock-extended"
+    ignore:
+      # Bloqueado por @istanbuljs/load-nyc-config@1.1.0 (abandonado), que exige js-yaml ^3.13.1
+      # e portanto nunca chega ao 3.15.2 pedido pelo alerta GHSA-2883-xcg3-v3hh.
+      # Corrigido via "overrides" no package.json, não por PR automático.
+      - dependency-name: "js-yaml"
+        update-types:
+          - "version-update:semver-major"
+      # glob 13/14: @nestjs/cli@11 fixa glob 13.0.6 e o jest 30.4.x pede ^10.5.0.
+      # Corrigido via "overrides" no package.json; sai do ignore quando @nestjs/cli subir para 12.
+      - dependency-name: "glob"
+        versions:
+          - "13.x"
+          - "14.x"
+
+  - package-ecosystem: npm
+    directory: "/frontend"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

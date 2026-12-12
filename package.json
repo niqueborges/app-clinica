@@ -2,6 +2,9 @@
   "name": "app-clinica",
   "version": "0.0.1",
   "description": "API da Clinica da Dra. Fernanda com NestJS, Prisma 7, PostgreSQL, Redis e BullMQ",
+  "engines": {
+    "node": ">=20.19"
+  },
   "private": true,
   "scripts": {
     "dev": "nest start --watch",
@@ -83,5 +86,13 @@
     "ts-jest": "^29.4.12",
     "tsx": "^4.23.12",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "js-yaml@3": "3.15.3",
+    "js-yaml@4": "4.3.3",
+    "js-yaml@5": "5.6.0",
+    "glob@10": "10.5.0",
+    "glob@13": "14.0.9",
+    "glob@14": "14.0.9"
   }
 }
